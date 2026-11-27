@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>家長綁定｜高名補習班 建國分校</title>
+<style>
+:root{--bg:#e6f3ee;--card:#fffefa;--ink:#1f3a35;--muted:#5d7a72;--brand:#264844;--accent:#326b5d;--chip:#dcefe8;--line:#cfe3dc;--warn:#b4442e;--ok:#2f7d5b}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;-webkit-text-size-adjust:100%}
+main{max-width:560px;margin:0 auto;padding:16px 14px 120px}
+header{padding:8px 4px 10px}
+h1{margin:0;font-size:24px;color:var(--brand)}
+.sub{margin:2px 0 0;color:var(--muted);font-size:14px}
+.lead{margin:10px 0 0;font-size:15px}
+.notice{display:none;margin:12px 0 0;padding:10px 12px;border-radius:12px;background:#fff4e5;color:#7a4a12;font-size:14px}
+.perks{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0;padding:0;list-style:none}
+.perks li{background:var(--chip);border-radius:999px;padding:4px 11px;font-size:13px;color:var(--accent)}
+section{background:var(--card);border-radius:16px;padding:14px 14px 16px;margin:12px 0;box-shadow:0 1px 0 #c3ddd4}
+h2{display:flex;align-items:center;gap:8px;margin:0 0 6px;font-size:17px;color:var(--brand)}
+.num{display:inline-flex;align-items:center;justify-content:center;flex:none;width:24px;height:24px;border-radius:50%;background:var(--brand);color:#fff;font-size:14px;font-weight:700}
+section.done-step .num{background:var(--ok)}
+.hint{margin:0 0 10px;color:var(--muted);font-size:13px}
+input{width:100%;font:inherit;font-size:18px;color:inherit;padding:11px 12px;border:1.5px solid var(--line);border-radius:12px;background:#fff}
+input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px #326b5d22}
+.err{display:none;margin:8px 0 0;color:var(--warn);font-size:14px}
+section.bad{box-shadow:0 0 0 2px var(--warn)}
+section.bad .err{display:block}
+.alert{margin:12px 0 0;padding:12px 14px;border-radius:14px;background:#fdecea;color:#7c2d1e;font-size:15px;white-space:pre-line}
+.alert[hidden]{display:none}
+.more{margin:12px 4px 0;font-size:14px;color:var(--muted)}
+.link{appearance:none;border:0;background:none;padding:4px 0;font:inherit;color:var(--accent);text-decoration:underline;cursor:pointer}
+.bar{position:fixed;left:0;right:0;bottom:0;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(#e6f3ee00,#e6f3ee 30%)}
+.bar button{display:block;width:100%;max-width:560px;margin:0 auto;border:0;border-radius:14px;padding:14px;font:inherit;font-size:17px;font-weight:700;color:#fff;background:var(--brand);cursor:pointer}
+.bar button:disabled{opacity:.6}
+.done{text-align:center;padding:40px 10px}
+.done .big{font-size:52px;line-height:1.2}
+.done .lead{margin:12px auto 0;max-width:420px}
+.kids{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:14px 0 0}
+.kid{background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:8px 14px;font-size:16px}
+.kid small{color:var(--muted);font-size:13px;margin-left:6px}
+.close{appearance:none;margin:22px 0 0;border:0;border-radius:14px;padding:12px 26px;font:inherit;font-size:16px;font-weight:700;color:#fff;background:var(--brand);cursor:pointer}
+footer{color:var(--muted);font-size:13px;text-align:center;margin:18px 0}
+</style>
+</head>
+<body>
+<main id="form-view">
+  <header>
+    <h1>家長綁定</h1>
+    <p class="sub">高名補習班・建國分校</p>
+    <p class="lead">只要綁一次，之後在 LINE 聊天室就能：</p>
+    <ul class="perks"><li>看成績和老師的話</li><li>幫孩子請假</li><li>安排補課</li><li>點選訂餐</li></ul>
+    <p class="notice" id="outside">請從高名補習班的 LINE 官方帳號打開這個表單。</p>
+  </header>
+
+  <section id="s-name">
+    <h2><span class="num">1</span>孩子的姓名</h2>
+    <p class="hint">寫全名，和報名時一樣。有兄弟姊妹的填一位就好，其他孩子會一起連上。</p>
+    <input id="name" type="text" maxlength="20" autocomplete="off" enterkeyhint="next" aria-label="孩子的姓名">
+    <p class="err" id="name-err">請填孩子的全名</p>
+  </section>
+
+  <section id="s-phone">
+    <h2><span class="num">2</span>您留給補習班的電話</h2>
+    <p class="hint">報名時留的手機或家裡電話都可以，家裡電話要加區碼（例如 07）。只用來確認您是家長，不會出現在聊天室。</p>
+    <input id="phone" type="tel" inputmode="tel" maxlength="20" autocomplete="tel" enterkeyhint="done" aria-label="您留給補習班的電話">
+    <p class="err" id="phone-err">請填手機或家裡電話</p>
+  </section>
+
+  <p class="alert" id="alert" role="alert" hidden></p>
+  <p class="more" id="help-row" hidden>還是對不上嗎？<button type="button" class="link" id="help">請櫃台協助綁定</button></p>
+
+  <footer>營業時間：平日 13:30～22:00、週六 09:30～17:30<br>有問題請打電話給櫃台：07-2226769</footer>
+</main>
+
+<div class="bar" id="bar"><button type="button" id="submit">確認綁定</button></div>
+
+<main id="end-view" hidden>
+  <div class="done">
+    <div class="big" id="end-icon">✅</div>
+    <h1 id="end-title">綁定完成</h1>
+    <p class="lead" id="end-lead"></p>
+    <div class="kids" id="end-kids"></div>
+    <p class="lead" id="end-next"></p>
+    <button type="button" class="close" id="close">回到聊天室</button>
+  </div>
+</main>
+
+<script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+<script>
+"use strict";
+// ===== 設定（bot 換網址改 BOT_API；index.html、leave.html 也有一個）=====
+var LIFF_ID = "2012434696-IktxWePE";          // LINE Developers：高名補習班 試聽表單 → LIFF「家長綁定」
+var BOT_API = "https://ruckus-revert-occupancy.ngrok-free.dev";   // 綁定要送到 bot（POST /api/liff/bind）
+var PHONE_DESK = "07-2226769";
+var DONE_TEXT = "【家長綁定】已完成綁定";       // 綁好之後替家長傳到聊天室：bot 回覆綁了誰，接著做剛剛要做的事
+var HELP_TEXT = "請櫃台協助綁定";              // bot 收到會開案件請櫃台協助
+var NEXT_TEXT = "回到聊天室，點下方選單的「學習成效」「出勤補課」，就能看成績、幫孩子請假。";
+
+function $(id) { return document.getElementById(id); }
+var inClient = false, sending = false;
+
+// ===== 電話：和 bot 一樣只看數字（+886 912… → 0912…；9 開頭 9 碼的手機補 0）=====
+function normalizePhone(raw) {
+  var d = String(raw || "").replace(/\D/g, "");
+  if (d.indexOf("886") === 0 && d.length >= 11) d = "0" + d.slice(3);
+  if (d.length === 9 && d.charAt(0) === "9") d = "0" + d;
+  return d;
+}
+function cleanName(raw) {
+  return String(raw || "").replace(/[（(][^）)]*[）)]/g, "").replace(/[\s　]/g, "").replace(/同學$/, "");
+}
+
+function setBad(id, msg) {
+  var s = $(id);
+  s.classList.add("bad");
+  if (msg) s.querySelector(".err").textContent = msg;
+}
+function clearBad(id) { $(id).classList.remove("bad"); }
+function showAlert(text) {
+  var a = $("alert");
+  a.textContent = text; a.hidden = !text;
+  if (text) a.scrollIntoView({behavior: "smooth", block: "center"});
+}
+
+function validate() {
+  var bad = [];
+  var name = cleanName($("name").value), phone = normalizePhone($("phone").value);
+  if (name.length < 2 || name.length > 10) bad.push(["s-name", name ? "請填孩子的全名（2～10 個字）" : "請填孩子的全名"]);
+  if (phone.length === 7 && phone.charAt(0) !== "0") bad.push(["s-phone", "家裡電話要加區碼，例如 07 開頭"]);
+  else if (phone.length < 8 || phone.length > 10) bad.push(["s-phone", phone ? "電話的號碼好像不對，請再看一下" : "請填手機或家裡電話"]);
+  ["s-name", "s-phone"].forEach(clearBad);
+  bad.forEach(function (b) { setBad(b[0], b[1]); });
+  if (bad.length) $(bad[0][0]).scrollIntoView({behavior: "smooth", block: "center"});
+  return bad.length ? null : {name: name, phone: phone};
+}
+
+// ===== 結果畫面 =====
+function showEnd(opts) {
+  $("form-view").hidden = true; $("bar").hidden = true; $("end-view").hidden = false;
+  $("end-icon").textContent = opts.icon || "✅";
+  $("end-title").textContent = opts.title;
+  $("end-lead").textContent = opts.lead || "";
+  $("end-next").textContent = opts.next || "";
+  var box = $("end-kids"); box.replaceChildren();
+  (opts.kids || []).forEach(function (k) {
+    var el = document.createElement("span");
+    el.className = "kid";
+    el.append(k.name);
+    if (k.grade_label) { var g = document.createElement("small"); g.textContent = k.grade_label; el.append(g); }
+    box.append(el);
+  });
+  window.scrollTo(0, 0);
+}
+
+function closeWindow() { try { liff.closeWindow(); } catch (e) { window.close(); } }
+
+function say(text) {          // 用家長的名義傳一則訊息到官方帳號（只有在 LINE 裡打開才可以）
+  if (!inClient) return Promise.resolve(false);
+  return liff.sendMessages([{type: "text", text: text}]).then(function () { return true; }, function () { return false; });
+}
+
+function idToken() {
+  try { if (window.liff && liff.isLoggedIn()) return liff.getIDToken(); } catch (e) {}
+  return null;
+}
+
+function call(path, opts) {   // 問 bot；逾時當作連不上
+  var ctl = new AbortController();
+  var t = setTimeout(function () { ctl.abort(); }, opts.timeout || 10000);
+  var headers = {"Authorization": "Bearer " + opts.token, "ngrok-skip-browser-warning": "1"};
+  if (opts.body) headers["Content-Type"] = "application/json";
+  return fetch(BOT_API + path, {method: opts.body ? "POST" : "GET", headers: headers, cache: "no-store",
+                                body: opts.body ? JSON.stringify(opts.body) : undefined, signal: ctl.signal})
+    .then(function (r) {
+      clearTimeout(t);
+      return r.json().catch(function () { return {}; }).then(function (j) { return {status: r.status, body: j}; });
+    }, function (e) { clearTimeout(t); throw e; });
+}
+
+function bound(kids, guardian, fresh) {
+  showEnd({title: fresh ? "綁定完成" : "這個 LINE 已經綁定好了",
+           lead: (guardian ? guardian + " 您好，" : "") + (kids.length ? "已經連上：" : "已經完成綁定。"),
+           kids: kids, next: NEXT_TEXT});
+}
+
+// ===== 送出 =====
+$("submit").addEventListener("click", function () {
+  if (sending) return;
+  showAlert("");
+  var data = validate();
+  if (!data) return;
+  var token = idToken();
+  if (!token) {
+    if (window.liff && !inClient) { try { liff.login({redirectUri: location.href}); return; } catch (e) {} }
+    showAlert("請從高名補習班的 LINE 官方帳號打開這個表單再綁定。");
+    return;
+  }
+  var btn = $("submit");
+  sending = true; btn.disabled = true; btn.textContent = "確認中…";
+  call("/api/liff/bind", {token: token, body: data}).then(function (res) {
+    var j = res.body || {};
+    if (res.status === 200 && (j.outcome === "bound" || j.outcome === "already")) {
+      var kids = Array.isArray(j.children) ? j.children : [];
+      bound(kids, typeof j.guardian === "string" ? j.guardian : "", j.outcome === "bound");
+      say(DONE_TEXT).then(function (sent) {
+        if (sent) $("end-next").textContent = "聊天室裡也會收到綁定完成的訊息。" + NEXT_TEXT;
+      });
+      return;
+    }
+    if (res.status === 200 && j.outcome === "mismatch") {
+      var left = typeof j.tries_left === "number" ? j.tries_left : null;
+      showAlert("資料對不上，所以還沒有綁定。請確認：\n・孩子的姓名要寫全名\n・電話是報名時留給補習班的那一支（手機或家裡電話）"
+                + (left !== null && left <= 2 ? "\n（還可以再試 " + left + " 次）" : ""));
+      $("help-row").hidden = false;
+      return;
+    }
+    if (res.status === 200 && j.outcome === "locked") {
+      showEnd({icon: "🙏", title: "已經請櫃台協助",
+               lead: "資料對不上的次數太多，自動綁定先暫停了。櫃台老師確認後會用 LINE 通知您；急的話請打 " + PHONE_DESK + "。"});
+      return;
+    }
+    if (res.status === 200 && j.outcome === "ambiguous") {
+      showEnd({icon: "🙏", title: "需要櫃台確認一下",
+               lead: "需要櫃台老師幫您確認資料，已經轉給櫃台了，確認後會用 LINE 通知您。"});
+      return;
+    }
+    if (res.status === 200 && j.outcome === "student_line") {
+      showEnd({icon: "ℹ️", title: "這個 LINE 是學生帳號",
+               lead: "這個 LINE 已經綁定為學生帳號了。家長請用自己的 LINE 綁定；需要更改請打 " + PHONE_DESK + "。"});
+      return;
+    }
+    if (res.status === 400) { showAlert("請填孩子的全名和您留給補習班的電話。"); return; }
+    if (res.status === 401) { showAlert("LINE 的登入已經過期，請關掉這個畫面，再從聊天室打開一次。"); return; }
+    throw new Error(String(res.status));
+  }).catch(function () {
+    showAlert("現在連不上補習班的系統，請稍後再試一次；急的話請打 " + PHONE_DESK + "。");
+  }).then(function () {
+    sending = false; btn.disabled = false; btn.textContent = "確認綁定";
+  });
+});
+
+$("help").addEventListener("click", function () {
+  say(HELP_TEXT).then(function (sent) {
+    if (sent) {
+      showEnd({icon: "🙏", title: "已經請櫃台協助", lead: "櫃台老師確認後會用 LINE 通知您。"});
+    } else {
+      showAlert("請打電話給櫃台：" + PHONE_DESK + "（平日 13:30～22:00、週六 09:30～17:30）");
+    }
+  });
+});
+$("close").addEventListener("click", closeWindow);
+$("name").addEventListener("input", function () { clearBad("s-name"); });
+$("phone").addEventListener("input", function () { clearBad("s-phone"); });
+$("name").addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); $("phone").focus(); } });
+$("phone").addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); $("phone").blur(); $("submit").click(); } });
+
+// ===== 開始：在 LINE 裡打開的話，先問 bot 這個 LINE 綁定了沒（最多等 5 秒；問不到就照常填表）=====
+function start() {
+  if (!window.liff) { $("outside").style.display = "block"; return; }
+  liff.init({liffId: LIFF_ID})
+    .then(function () { inClient = liff.isInClient(); })
+    .catch(function (e) { console.warn("LIFF init failed", e); })
+    .then(function () {
+      if (!inClient) $("outside").style.display = "block";
+      var token = idToken();
+      if (!token || !BOT_API) return;
+      return call("/api/liff/children", {token: token, timeout: 5000}).then(function (res) {
+        var j = res.body || {};
+        if (res.status === 200 && j.bound === true && $("end-view").hidden && !sending) {   // 已經綁定：不用再填
+          bound(Array.isArray(j.children) ? j.children : [], "", false);
+        }
+      }).catch(function () {});
+    });
+}
+start();
+</script>
+</body>
+</html>
