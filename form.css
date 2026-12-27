@@ -1,0 +1,136 @@
+/* 三個 LIFF 表單共用的樣式：預約試聽 index.html、請假補課 leave.html、家長綁定 bind.html
+   和 LINE 圖文選單 v5「綠板主視覺」同一套：上面是綠板，下面是貼在板子上的一張紙；手繪圖示、黃色主要按鈕。
+   改了這個檔案，三個 html 裡 form.css?v= 後面的數字要跟著加 1，家長的手機才會拿到新的。 */
+@font-face{font-family:"Kaoming Round";src:url(kaoming-round.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{
+  --board:#125137;--board-ink:#fff;--board-soft:#c3e4da;
+  --paper:#fffefa;--mint:#e6f3ee;--mint-2:#acd9ce;--gold:#f6c445;--gold-press:#e9b42f;--note:#fff4d2;
+  --ink:#1f3a35;--ink-2:#264844;--muted:#4f6b63;--line:#d3e4dd;--line-2:#9dbfb3;
+  --warn:#a83a25;--warn-weak:#fdf0ec;
+  --round:"Kaoming Round",system-ui,-apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;
+  --ease-out:cubic-bezier(.23,1,.32,1);--ease-drawer:cubic-bezier(.32,.72,0,1);
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{background:var(--mint);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;color:var(--ink);font:16px/1.6 system-ui,-apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;font-variant-numeric:tabular-nums}
+html:has(.sheet.open){overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+:focus-visible{outline:3px solid var(--board);outline-offset:2px}
+p{margin:0}
+.tel{white-space:nowrap}
+
+/* ---- 上面的綠板 */
+main{max-width:560px;margin:0 auto;padding-bottom:calc(92px + env(safe-area-inset-bottom));background:var(--paper)}
+header{position:relative;padding:18px 20px 44px;background:var(--board);color:var(--board-ink)}
+.sub{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--board-soft)}
+.sub img{display:block;width:24px;height:24px}
+h1{position:relative;width:fit-content;margin:12px 0 0;font-family:var(--round);font-size:38px;font-weight:700;line-height:1.2;letter-spacing:.04em}
+/* 粉筆底線：和圖文選單「試聽」下面那條一樣 */
+h1::after{content:"";display:block;height:9px;margin-top:3px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 9' preserveAspectRatio='none'%3E%3Cpath fill='%23f6c445' d='M2 4.6C30 3 58 3.6 90 2.6c34-1 70-2 107-1.4 2.6 0 2.8 3.7.2 4-36 .3-70 .5-104 1.6C62 7.8 32 7.600 3 8.8.2 8.8-.2 4.8 2 4.600Z'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+.lead{margin-top:12px;font-size:15px}
+.pinned{position:absolute;right:20px;top:20px;width:86px;height:86px;padding:15px 12px 9px;background:var(--paper);border-radius:9px 12px 8px 11px;transform:rotate(3deg)}
+.pinned img{display:block;width:100%;height:100%;object-fit:contain}
+.pinned::before{content:"";position:absolute;left:50%;top:-9px;width:44px;height:17px;background:#acd9cee6;transform:translateX(-50%) rotate(-4deg)}
+.notice{display:none;margin-top:14px;padding:10px 14px;border-radius:8px;background:var(--note);color:#5f430b;font-size:15px}
+
+/* ---- 下面的一張紙：一題一段，用線隔開 */
+.paper{position:relative;margin-top:-24px;overflow:hidden;background:var(--paper);border-radius:16px 20px 0 0/14px 18px 0 0}
+section{padding:22px 20px 24px;border-bottom:1px solid var(--line)}
+h2{margin:0 0 10px;font-family:var(--round);font-size:20px;font-weight:700;line-height:1.4;color:var(--ink-2)}
+h2 small{margin-left:8px;font-family:system-ui,-apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;font-size:14px;font-weight:400;color:var(--muted)}
+.hint{margin:0 0 12px;color:var(--muted);font-size:14px}
+h2 + .hint{margin-top:-6px}
+input[type=text],input[type=tel],textarea{display:block;width:100%;min-height:50px;margin:0;padding:11px 14px;font:inherit;font-size:17px;color:inherit;background:#fff;border:1.5px solid var(--line-2);border-radius:10px;-webkit-appearance:none;appearance:none}
+textarea{min-height:88px;resize:vertical}
+input:focus,textarea:focus{outline:none;border-color:var(--board);box-shadow:0 0 0 2px var(--board)}
+
+/* 選項：單選整顆變綠；可以選好幾個的（.multi）前面有格子 */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.list{display:grid;gap:8px}
+.chip{position:relative;min-height:48px;padding:10px 16px;border:1.5px solid var(--line-2);border-radius:10px;background:#fff;font-size:16px;line-height:1.35;text-align:left;transition:transform .14s var(--ease-out)}
+.chip small{display:block;margin-top:1px;font-size:14px;color:var(--muted)}
+.chip:active{transform:scale(.98)}
+.chip[aria-pressed=true]{background:var(--board);border-color:var(--board);color:#fff;font-weight:600}
+.chip[aria-pressed=true] small{color:var(--board-soft);font-weight:400}
+.list .chip{width:100%}
+#grades{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+#grades .chip{padding:10px 2px;text-align:center}
+.multi .chip{padding-left:46px}
+.multi .chip::before{content:"";position:absolute;left:14px;top:12px;width:21px;height:21px;border:1.5px solid var(--line-2);border-radius:5px;background:#fff}
+.multi .chip[aria-pressed=true]::before{border-color:var(--gold);background:var(--gold) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill='none' stroke='%231f3a35' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round' d='M4.5 10.5c1.5 1 2.7 2.300 3.6 4 1.800-3.8 4.1-6.7 7.4-9'/%3E%3C/svg%3E") center/18px no-repeat}
+/* 請假的課：日期在左邊、那天的課在右邊，一天一列 */
+#sessions{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 14px}
+#sessions .chips{display:grid}
+#sessions .day{margin:0;padding-top:12px}
+#makeup{display:grid;grid-template-columns:repeat(auto-fill,minmax(134px,1fr))}
+#sessions .empty,#makeup .empty{grid-column:1/-1}
+.day{margin:18px 0 8px;font-size:16px;font-weight:700;color:var(--ink-2)}
+label.day{display:block}
+.meal{margin-top:18px}
+.meal:first-child{margin-top:0}
+.meal h3{margin:14px 0 8px;font-size:16px;font-weight:700;color:var(--ink-2)}
+.meal h3:first-child{margin-top:0}
+.menu-state{margin:-6px 0 12px;font-size:14px;color:var(--muted)}
+.empty{font-size:15px;color:var(--muted)}
+.more{margin-top:8px}
+.link{min-height:44px;margin:0;padding:8px 0;border:0;background:none;font-size:15px;font-weight:600;color:#0f5a3c;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.link:active{opacity:.6}
+
+/* 沒填好的那一題 */
+.err{display:none;margin-top:10px;font-size:15px;font-weight:600;color:var(--warn)}
+section.bad{background:var(--warn-weak)}
+section.bad .err{display:block}
+section.bad input{border-color:var(--warn)}
+footer{padding:22px 20px 26px;font-size:14px;color:var(--muted)}
+
+/* ---- 送出：和圖文選單「點我預約」一樣的黃色 */
+.bar{position:fixed;inset:auto 0 0;z-index:5;padding:10px 20px calc(10px + env(safe-area-inset-bottom));background:var(--paper);border-top:1px solid var(--line)}
+.go{display:block;width:100%;max-width:520px;min-height:54px;margin:0 auto;padding:12px 20px;border:0;border-radius:12px;background:var(--gold);color:#1f3a35;font-family:var(--round);font-size:20px;font-weight:700;letter-spacing:.06em;transition:transform .14s var(--ease-out),background-color .14s}
+.go:active{transform:scale(.98);background:var(--gold-press)}
+.go:disabled{background:#f3e3b4;color:#5a5a45;transform:none}
+
+/* ---- 確認送出的內容：從下面滑上來 */
+.sheet{position:fixed;inset:0;z-index:10;display:flex;align-items:flex-end;visibility:hidden;background:#0b2a1d00;transition:background-color .24s ease-out,visibility 0s .28s}
+.sheet .box{width:100%;max-width:560px;max-height:88vh;max-height:88dvh;margin:0 auto;padding:22px 20px calc(18px + env(safe-area-inset-bottom));overflow:auto;overscroll-behavior:contain;background:var(--paper);border-radius:16px 20px 0 0/14px 18px 0 0;transform:translateY(100%);transition:transform .28s var(--ease-drawer)}
+.sheet.open{visibility:visible;background:#0b2a1d99;transition:background-color .24s ease-out,visibility 0s}
+.sheet.open .box{transform:none;transition-duration:.34s}
+[tabindex="-1"]{outline:none}
+/* 送出去的就是這一則訊息，所以畫成聊天室裡自己說的話 */
+.preview{margin:4px 0 18px;padding:13px 16px;border-radius:16px 4px 16px 16px;background:#d9f0c9;white-space:pre-wrap;overflow-wrap:anywhere;font-size:16px}
+.sheet .err{margin:0 0 14px}
+.second{display:block;width:100%;min-height:50px;margin-top:6px;border:0;background:none;font-size:16px;font-weight:600;color:var(--ink-2)}
+.second:active{opacity:.6}
+
+/* ---- 送出之後：整塊綠板 */
+.end{max-width:none;min-height:100vh;min-height:100dvh;padding:15vh 24px 40px;background:var(--board);color:var(--board-ink);text-align:center}
+.end .done{max-width:420px;margin:0 auto}
+.end .big{position:relative;width:112px;height:112px;margin:0 auto 26px;padding:22px 18px 14px;background:var(--paper);border-radius:11px 14px 10px 13px;transform:rotate(-2deg)}
+.end .big::before{content:"";position:absolute;left:50%;top:-10px;width:52px;height:20px;background:#acd9cee6;transform:translateX(-50%) rotate(4deg)}
+.end .big img{display:block;width:100%;height:100%;object-fit:contain}
+.end h1{margin:0 auto;font-size:30px;letter-spacing:.02em}
+.end .lead{margin-top:16px;font-size:16px;text-wrap:balance}
+.end .close{min-width:200px;min-height:50px;margin-top:28px;padding:10px 26px;border:1.5px solid var(--mint-2);border-radius:12px;background:none;color:#fff;font-size:17px;font-weight:600;transition:transform .14s var(--ease-out)}
+.end .close:active{transform:scale(.98)}
+.end :focus-visible{outline-color:var(--gold)}
+
+/* ---- 家長綁定 */
+.perks{display:grid;grid-template-columns:repeat(2,auto);justify-content:start;gap:4px 22px;margin:8px 0 0;padding:0;list-style:none;font-size:15px}
+.perks li{padding-left:22px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill='none' stroke='%23f6c445' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round' d='M4 10.5c1.6 1 2.9 2.4 3.9 4.2 1.9-4 4.3-7 7.8-9.5'/%3E%3C/svg%3E") 0 4px/17px no-repeat}
+h2 .num{display:inline-grid;place-items:center;width:27px;height:27px;margin-right:9px;border-radius:13px 14px 12px 15px;background:var(--board);color:#fff;font-size:17px;line-height:1;vertical-align:1px}
+.alert{margin:20px 20px 0;padding:14px 16px;border-radius:10px;background:var(--warn-weak);border:1px solid #e9b8ab;color:#7c2a1a;white-space:pre-line}
+.help{margin:14px 20px 0;color:var(--muted)}
+.kids{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:14px 0 0}
+.kid{padding:8px 16px;border-radius:8px;background:var(--paper);color:var(--ink);font-size:18px;font-weight:600}
+.kid small{margin-left:8px;font-size:14px;font-weight:400;color:var(--muted)}
+
+@media(min-width:561px){main:not(.end){min-height:100vh}}
+@media(max-width:374px){
+  header,section,footer{padding-left:16px;padding-right:16px}
+  .multi .chip{padding-left:40px;padding-right:8px}.multi .chip::before{left:11px}
+}
+@media(max-width:350px){h1{font-size:32px}#makeup .chip{padding-right:4px;font-size:15px}.end h1{font-size:26px}.pinned{width:72px;height:72px}}
+@media(prefers-reduced-motion:reduce){
+  .sheet .box{transform:none;opacity:0;transition:opacity .2s}.sheet.open .box{opacity:1}
+  .chip:active,.go:active,.end .close:active{transform:none}
+}
